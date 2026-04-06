@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cairo Homicide Division — Case Files</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════════ SPLASH SCREEN ══════════════════ -->
+<div id="splash-screen" class="screen active">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="splash-content">
+    <button class="lang-toggle" id="lang-toggle-splash">العربية</button>
+    <div class="case-stamp" data-i18n="classified">CLASSIFIED</div>
+    <div class="badge-icon">🔍</div>
+    <h1 class="game-title" id="splash-title">CAIRO<br><span>HOMICIDE</span></h1>
+    <p class="case-number" data-i18n="footer">Cairo Metropolitan Police Department · Homicide Division</p>
+    <p class="case-tagline" data-i18n="splashTagline">Five cases. Five murders. One detective.</p>
+    <div class="splash-buttons">
+      <button class="btn-primary" id="btn-case-select" data-i18n="selectCase">SELECT CASE</button>
+      <button class="btn-secondary" id="btn-how-to-play" data-i18n="howToPlay">HOW TO PLAY</button>
+    </div>
+    <div class="splash-footer" data-i18n="footer2">Cairo Metropolitan Police Department · 2024</div>
+  </div>
+</div>
+
+<!-- ══════════════════ HOW TO PLAY SCREEN ══════════════════ -->
+<div id="howto-screen" class="screen">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="howto-content">
+    <div class="howto-box">
+      <div class="howto-header">
+        <span class="howto-stamp" data-i18n="instructionsTitle">DETECTIVE BRIEFING</span>
+        <h2 data-i18n="howToPlayTitle">HOW TO INVESTIGATE</h2>
+      </div>
+      <div class="howto-steps" id="howto-steps">
+        <!-- filled by JS -->
+      </div>
+      <div class="howto-tips" id="howto-tips">
+        <!-- filled by JS -->
+      </div>
+      <button class="btn-primary" id="btn-howto-back" data-i18n="understood">UNDERSTOOD — START</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CASE SELECT SCREEN ══════════════════ -->
+<div id="case-select-screen" class="screen">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="case-select-content">
+    <button class="lang-toggle" id="lang-toggle-cases">العربية</button>
+    <div class="case-select-header">
+      <div class="case-stamp" data-i18n="classified">CLASSIFIED</div>
+      <h2 class="case-select-title" data-i18n="caseSelectTitle">ACTIVE CASE FILES</h2>
+      <p class="case-select-sub" data-i18n="caseSelectSub">Choose your investigation. Each case takes 30–60 minutes.</p>
+    </div>
+    <div class="case-files-grid" id="case-files-grid">
+      <!-- filled by JS -->
+    </div>
+    <button class="btn-secondary btn-back-splash" id="btn-back-to-splash">← <span data-i18n="back">BACK</span></button>
+  </div>
+</div>
+
+<!-- ══════════════════ VICTIM INTRO SCREEN ══════════════════ -->
+<div id="victim-intro-screen" class="screen">
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+  <div class="victim-intro-content">
+    <div class="victim-intro-box" id="victim-intro-box">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ HUD ══════════════════ -->
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <span class="hud-label" data-i18n="hudCase">CASE</span>
+    <span class="hud-value" id="hud-case-num">No. 001</span>
+  </div>
+  <div class="hud-center">
+    <nav class="hud-nav">
+      <button class="nav-btn active" data-panel="scene" data-i18n="navScene">🏛 SCENE</button>
+      <button class="nav-btn" data-panel="evidence" data-i18n="navEvidence">🗂 EVIDENCE <span id="evidence-badge" class="badge" style="display:none">0</span></button>
+      <button class="nav-btn" data-panel="suspects" data-i18n="navSuspects">👤 SUSPECTS</button>
+      <button class="nav-btn" data-panel="timeline" data-i18n="navTimeline">⏱ TIMELINE</button>
+      <button class="nav-btn" data-panel="accuse" data-i18n="navAccuse">⚖ ACCUSE</button>
+    </nav>
+  </div>
+  <div class="hud-right">
+    <button class="lang-toggle lang-toggle-hud" id="lang-toggle-hud">العربية</button>
+    <span class="hud-label" data-i18n="hudIntel">INTEL</span>
+    <span class="hud-value" id="intel-count">0%</span>
+    <button class="btn-reset" id="btn-exit-case" title="Exit Case">✕</button>
+  </div>
+</div>
+
+<!-- ══════════════════ GAME AREA ══════════════════ -->
+<div id="game-area" class="hidden">
+
+  <!-- SCENE PANEL -->
+  <div id="panel-scene" class="panel active">
+    <div class="panel-header">
+      <h2 class="panel-title" data-i18n="sceneTitle">CRIME SCENE</h2>
+      <p class="panel-sub" data-i18n="sceneSub">Tap a location to search it. New clues will appear in Evidence.</p>
+    </div>
+    <div class="location-grid" id="location-grid"></div>
+    <div class="scene-log" id="scene-log">
+      <div class="log-header" data-i18n="logHeader">DETECTIVE'S LOG</div>
+      <div id="log-entries"></div>
+    </div>
+  </div>
+
+  <!-- EVIDENCE PANEL -->
+  <div id="panel-evidence" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title" data-i18n="evidenceTitle">EVIDENCE VAULT</h2>
+      <p class="panel-sub" data-i18n="evidenceSub">Tap evidence to read it. Some unlock by interrogating suspects.</p>
+    </div>
+    <div class="evidence-grid" id="evidence-grid"></div>
+    <div class="evidence-detail" id="evidence-detail">
+      <p class="placeholder-text" data-i18n="evidencePlaceholder">Select a piece of evidence to examine it.</p>
+    </div>
+  </div>
+
+  <!-- SUSPECTS PANEL -->
+  <div id="panel-suspects" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title" data-i18n="suspectsTitle">SUSPECT DOSSIERS</h2>
+      <p class="panel-sub" data-i18n="suspectsSub">Tap a suspect, then ask questions to expose lies.</p>
+    </div>
+    <div class="suspect-roster" id="suspect-roster"></div>
+    <div class="interrogation-room" id="interrogation-room">
+      <p class="placeholder-text" data-i18n="suspectsPlaceholder">Select a suspect to begin interrogation.</p>
+    </div>
+  </div>
+
+  <!-- TIMELINE PANEL -->
+  <div id="panel-timeline" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title" data-i18n="timelineTitle">TIMELINE</h2>
+      <p class="panel-sub" data-i18n="timelineSub">Events unlock as you investigate. Find the gaps in time.</p>
+    </div>
+    <div class="timeline-container" id="timeline-container"></div>
+  </div>
+
+  <!-- ACCUSATION PANEL -->
+  <div id="panel-accuse" class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title" data-i18n="accuseTitle">MAKE YOUR ACCUSATION</h2>
+      <p class="panel-sub" data-i18n="accuseSub">Pick a suspect, then select how the crime was committed.</p>
+    </div>
+    <div id="accuse-status"></div>
+    <div class="accuse-grid" id="accuse-grid"></div>
+    <div class="motive-picker" id="motive-picker" style="display:none">
+      <h3 data-i18n="selectMethod">SELECT THE METHOD</h3>
+      <div id="method-options"></div>
+    </div>
+    <button class="btn-primary btn-submit" id="btn-submit-accuse" style="display:none" data-i18n="submitAccusation">SUBMIT ACCUSATION</button>
+  </div>
+
+</div>
+
+<!-- ══════════════════ ENDING MODAL ══════════════════ -->
+<div id="ending-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-stamp" id="modal-stamp">VERDICT</div>
+    <h2 id="modal-title">—</h2>
+    <div id="modal-body"></div>
+    <div class="ending-actions">
+      <button class="btn-primary" id="btn-next-case" style="display:none" data-i18n="nextCase">NEXT CASE →</button>
+      <button class="btn-secondary" id="btn-play-again" data-i18n="closeCase">CLOSE CASE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TOAST ══════════════════ -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
